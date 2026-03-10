@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Georgina ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;500&display=swap');
+
+:root {
+--primary-pink:#ff8fa3;
+--dark-pink:#ff4d6d;
+--bg-color:#fff0f3;
+--white:#ffffff;
+}
+
+body{
+margin:0;
+padding:0;
+background-color:var(--bg-color);
+font-family:'Poppins',sans-serif;
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+position:relative;
+}
+
+.heart{
+position:absolute;
+color:var(--dark-pink);
+font-size:20px;
+pointer-events:none;
+animation:floatUp 1s linear forwards;
+z-index:9999;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(0) scale(1);opacity:1;}
+100%{transform:translateY(-50px) scale(0);opacity:0;}
+}
+
+.page{
+display:none;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+background:var(--white);
+padding:40px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(255,77,109,0.2);
+width:90%;
+max-width:500px;
+animation:fadeIn .8s ease;
+z-index:10;
+}
+
+.page.active{display:flex;}
+
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(20px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+h1{
+font-family:'Dancing Script',cursive;
+color:var(--dark-pink);
+font-size:3rem;
+margin-bottom:20px;
+}
+
+p{color:#555;margin-bottom:30px;font-size:1.1rem;}
+
+.btn-container{
+display:flex;
+gap:20px;
+position:relative;
+height:60px;
+}
+
+button{
+padding:12px 30px;
+border:none;
+border-radius:50px;
+font-size:1rem;
+cursor:pointer;
+transition:transform .2s;
+font-family:'Poppins',sans-serif;
+font-weight:500;
+}
+
+.btn-yes{
+background-color:var(--dark-pink);
+color:white;
+box-shadow:0 4px 15px rgba(255,77,109,0.4);
+}
+
+.btn-yes:hover{transform:scale(1.05);background-color:#ff3355;}
+
+.btn-no{
+background-color:#e0e0e0;
+color:#555;
+position:absolute;
+left:100px;
+}
+
+.form-group{margin-bottom:20px;text-align:left;width:100%;}
+
+label{
+display:block;
+margin-bottom:8px;
+color:var(--dark-pink);
+font-weight:bold;
+}
+
+input[type="date"],input[type="time"]{
+width:100%;
+padding:10px;
+border:2px solid var(--primary-pink);
+border-radius:10px;
+font-family:'Poppins',sans-serif;
+box-sizing:border-box;
+outline:none;
+}
+
+.activity-options{
+display:flex;
+gap:10px;
+justify-content:center;
+margin-bottom:20px;
+}
+
+.activity-card{
+border:2px solid var(--primary-pink);
+border-radius:10px;
+padding:10px;
+cursor:pointer;
+width:90px;
+height:90px;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+transition:.3s;
+}
+
+.activity-card.selected{
+background-color:var(--primary-pink);
+color:white;
+}
+
+.result-card{
+background:#fff0f3;
+padding:20px;
+border-radius:15px;
+border:2px dashed var(--dark-pink);
+margin-top:20px;
+}
+
+.result-item{
+margin:10px 0;
+font-size:1.2rem;
+color:var(--dark-pink);
+}
+
+.emoji{
+font-size:3rem;
+margin-bottom:10px;
+display:block;
+}
+
+.anniversary{
+margin-top:15px;
+font-weight:bold;
+color:var(--dark-pink);
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+<span class="emoji">💖</span>
+<h1>Hey Georgina...</h1>
+<p>Will you be my girlfriend? 🌹</p>
+
+<div class="btn-container">
+<button class="btn-yes" onclick="goToPage2()">Yes I do!</button>
+<button class="btn-no" id="btnNo" onmouseover="moveButton()">No, leave me alone</button>
+</div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+
+<span class="emoji">📅</span>
+<h1>Our First Official Date 💕</h1>
+<p>Let's plan something special, Georgina ✨</p>
+
+<div class="form-group">
+<label>Date</label>
+<input type="date" id="dateInput">
+</div>
+
+<div class="form-group">
+<label>Time</label>
+<input type="time" id="timeInput">
+</div>
+
+<div class="form-group">
+<label>Activity</label>
+
+<div class="activity-options">
+
+<div class="activity-card" onclick="selectActivity(this,'Movie Night 🎬')">
+<span>🎬</span>
+<small>Movie Night</small>
+</div>
+
+<div class="activity-card" onclick="selectActivity(this,'Romantic Walk 🌆')">
+<span>🌆</span>
+<small>Evening Walk</small>
+</div>
+
+<div class="activity-card" onclick="selectActivity(this,'Dinner Together 🍽️')">
+<span>🍽️</span>
+<small>Dinner</small>
+</div>
+
+</div>
+
+<input type="hidden" id="activityInput">
+
+</div>
+
+<button class="btn-continue btn-yes" onclick="goToPage3()">Continue ❤️</button>
+
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+
+<span class="emoji">🎉</span>
+<h1>She Said Yes! 💍</h1>
+<p>Georgina is officially my girlfriend ❤️</p>
+
+<div class="result-card">
+
+<div class="result-item">💑 Girlfriend: Georgina</div>
+<div class="result-item">💖 Official Since: 16 Maret 2026</div>
+<div class="result-item">📅 <span id="resDate"></span></div>
+<div class="result-item">⏰ <span id="resTime"></span></div>
+<div class="result-item">📍 <span id="resActivity"></span></div>
+
+</div>
+
+<div class="anniversary">
+Anniversary Date: 16 / 03 / 2026 💞
+</div>
+
+</div>
+
+<script>
+
+document.addEventListener('mousemove',function(e){
+
+const heart=document.createElement('div');
+heart.classList.add('heart');
+heart.innerHTML='❤️';
+
+heart.style.left=e.pageX+'px';
+heart.style.top=e.pageY+'px';
+
+const size=Math.random()*15+10;
+heart.style.fontSize=size+'px';
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{heart.remove();},1000);
+
+});
+
+function goToPage2(){
+document.getElementById('page1').classList.remove('active');
+document.getElementById('page2').classList.add('active');
+}
+
+function goToPage3(){
+
+const date=document.getElementById('dateInput').value;
+const time=document.getElementById('timeInput').value;
+const activity=document.getElementById('activityInput').value;
+
+if(!date||!time||!activity){
+alert("Please fill in all the details, Georgina 😊");
+return;
+}
+
+document.getElementById('resDate').innerText=date;
+document.getElementById('resTime').innerText=time;
+document.getElementById('resActivity').innerText=activity;
+
+document.getElementById('page2').classList.remove('active');
+document.getElementById('page3').classList.add('active');
+
+}
+
+function moveButton(){
+
+const btn=document.getElementById('btnNo');
+const container=document.querySelector('.btn-container');
+const containerRect=container.getBoundingClientRect();
+
+const maxLeft=containerRect.width-150;
+const randomLeft=Math.floor(Math.random()*maxLeft);
+
+btn.style.left=randomLeft+'px';
+
+}
+
+function selectActivity(element,activityName){
+
+const cards=document.querySelectorAll('.activity-card');
+cards.forEach(card=>card.classList.remove('selected'));
+
+element.classList.add('selected');
+
+document.getElementById('activityInput').value=activityName;
+
+}
+
+</script>
+
+</body>
+</html>
